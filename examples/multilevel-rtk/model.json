@@ -1,0 +1,94 @@
+{
+  "title": "Synthetic multilevel RTK pathway (interface example)",
+  "canvas_width": 980,
+  "encoding": {
+    "node_fill": {
+      "label": "synthetic activity",
+      "domain": [-1, 1],
+      "colors": ["#2166AC", "#F7F7F7", "#B2182B"],
+      "missing": "#E5E7EB"
+    },
+    "edge_width": {
+      "label": "synthetic evidence strength",
+      "domain": [0, 1],
+      "range": [1.0, 4.0]
+    }
+  },
+  "entities": [
+    {
+      "id": "LIGAND", "label": "Ligand L", "type": "ligand",
+      "bio_class": "protein", "compartment": "EXTRACELLULAR", "rank": 0,
+      "value": null,
+      "evidence": {"quote": "Ligand L is extracellular", "locator": "source.md line 8", "source": "synthetic interface fixture"}
+    },
+    {
+      "id": "RTK", "label": "RTK", "type": "receptor",
+      "bio_class": "receptor", "authoritative_id": "synthetic:RTK",
+      "compartment": "PLASMA_MEMBRANE", "membrane_spanning": true, "rank": 1,
+      "evidence": {"quote": "the transmembrane receptor RTK in the plasma membrane", "locator": "source.md line 8", "source": "synthetic interface fixture"}
+    },
+    {
+      "id": "RAF", "label": "RAF", "type": "protein kinase",
+      "bio_class": "protein", "compartment": "CYTOPLASM", "rank": 2, "value": -0.8,
+      "data_evidence": {"quote": "RAF = -0.8", "locator": "source.md line 16", "source": "synthetic interface fixture"},
+      "evidence": {"quote": "RTK phosphorylates RAF in the cytoplasm", "locator": "source.md line 9", "source": "synthetic interface fixture"}
+    },
+    {
+      "id": "MEK", "label": "MEK", "type": "protein kinase",
+      "bio_class": "protein", "compartment": "CYTOPLASM", "rank": 3, "value": 0.0,
+      "data_evidence": {"quote": "MEK = 0.0", "locator": "source.md line 16", "source": "synthetic interface fixture"},
+      "evidence": {"quote": "RAF phosphorylates MEK in the cytoplasm", "locator": "source.md line 10", "source": "synthetic interface fixture"}
+    },
+    {
+      "id": "ERK_C", "label": "ERK (cytoplasmic)", "type": "protein kinase",
+      "bio_class": "protein", "compartment": "CYTOPLASM", "rank": 4,
+      "evidence": {"quote": "Cytoplasmic ERK translocates to nuclear ERK", "locator": "source.md line 12", "source": "synthetic interface fixture"}
+    },
+    {
+      "id": "ERK_N", "label": "ERK (nuclear)", "type": "protein kinase",
+      "bio_class": "protein", "compartment": "NUCLEUS", "rank": 5, "value": 0.8,
+      "data_evidence": {"quote": "nuclear ERK = +0.8", "locator": "source.md line 16", "source": "synthetic interface fixture"},
+      "evidence": {"quote": "Cytoplasmic ERK translocates to nuclear ERK", "locator": "source.md line 12", "source": "synthetic interface fixture"}
+    },
+    {
+      "id": "TARGET", "label": "TARGET", "type": "response gene",
+      "bio_class": "gene", "compartment": "NUCLEUS", "rank": 6,
+      "evidence": {"quote": "transcription of the TARGET gene", "locator": "source.md line 13", "source": "synthetic interface fixture"}
+    },
+    {
+      "id": "OUTPUT", "label": "transcription output", "type": "biological process",
+      "bio_class": "process", "compartment": "NUCLEUS", "rank": 6,
+      "evidence": {"quote": "an association between nuclear ERK and transcription output", "locator": "source.md line 15", "source": "synthetic interface fixture"}
+    }
+  ],
+  "groups": [
+    {"id": "EXTRACELLULAR", "label": "extracellular", "kind": "extracellular", "members": ["LIGAND"],
+     "evidence": {"quote": "Ligand L is extracellular", "locator": "source.md line 8", "source": "synthetic interface fixture"}},
+    {"id": "PLASMA_MEMBRANE", "label": "plasma membrane", "kind": "membrane", "members": ["RTK"],
+     "evidence": {"quote": "the transmembrane receptor RTK in the plasma membrane", "locator": "source.md line 8", "source": "synthetic interface fixture"}},
+    {"id": "CYTOPLASM", "label": "cytoplasm", "kind": "cytoplasm", "members": ["RAF", "MEK", "ERK_C"],
+     "evidence": {"quote": "RTK phosphorylates RAF in the cytoplasm", "locator": "source.md line 9", "source": "synthetic interface fixture"}},
+    {"id": "NUCLEUS", "label": "nucleus", "kind": "nucleus", "members": ["ERK_N", "TARGET", "OUTPUT"],
+     "evidence": {"quote": "Nuclear ERK activates transcription of the TARGET gene", "locator": "source.md line 13", "source": "synthetic interface fixture"}}
+  ],
+  "relations": [
+    {"id": "r-bind", "from": "LIGAND", "to": "RTK", "type": "binds", "direction": "A_to_B",
+     "evidence": {"quote": "Ligand L is extracellular and binds the transmembrane receptor RTK", "locator": "source.md line 8", "source": "synthetic interface fixture"}},
+    {"id": "r-rtk-raf", "from": "RTK", "to": "RAF", "type": "phosphorylates", "direction": "A_to_B", "value": 0.9,
+     "data_evidence": {"quote": "0.9 for RTK-RAF", "locator": "source.md line 17", "source": "synthetic interface fixture"},
+     "evidence": {"quote": "RTK phosphorylates RAF in the cytoplasm", "locator": "source.md line 9", "source": "synthetic interface fixture"}},
+    {"id": "r-raf-mek", "from": "RAF", "to": "MEK", "type": "phosphorylates", "direction": "A_to_B",
+     "evidence": {"quote": "RAF phosphorylates MEK in the cytoplasm", "locator": "source.md line 10", "source": "synthetic interface fixture"}},
+    {"id": "r-mek-erk", "from": "MEK", "to": "ERK_C", "type": "phosphorylates", "direction": "A_to_B",
+     "evidence": {"quote": "MEK phosphorylates cytoplasmic ERK", "locator": "source.md line 11", "source": "synthetic interface fixture"}},
+    {"id": "r-erk-nucleus", "from": "ERK_C", "to": "ERK_N", "type": "transports", "direction": "A_to_B", "label": "nuclear import",
+     "evidence": {"quote": "Cytoplasmic ERK translocates to nuclear ERK", "locator": "source.md line 12", "source": "synthetic interface fixture"}},
+    {"id": "r-erk-target", "from": "ERK_N", "to": "TARGET", "type": "activates", "direction": "A_to_B",
+     "evidence": {"quote": "Nuclear ERK activates transcription of the TARGET gene", "locator": "source.md line 13", "source": "synthetic interface fixture"}},
+    {"id": "r-feedback", "from": "TARGET", "to": "RTK", "type": "inhibits", "direction": "A_to_B",
+     "evidence": {"quote": "TARGET inhibits RTK as a negative feedback relation", "locator": "source.md line 14", "source": "synthetic interface fixture"}},
+    {"id": "r-unknown", "from": "ERK_N", "to": "OUTPUT", "type": "indirect", "direction": "unknown", "direct": false, "value": 0.2,
+     "data_evidence": {"quote": "0.2 for the nuclear ERK association", "locator": "source.md line 17", "source": "synthetic interface fixture"},
+     "evidence": {"quote": "an association between nuclear ERK and transcription output but does not establish its direction", "locator": "source.md line 15", "source": "synthetic interface fixture"}}
+  ]
+}
